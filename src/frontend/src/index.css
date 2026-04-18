@@ -1,0 +1,351 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Anton", "Inter Tight", sans-serif;
+    --font-body: "Inter Tight", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0px;
+
+    /* Pure black / pure white / pure red — Luminous Brutalism */
+    --background: 0 0 0;
+    --foreground: 1 0 0;
+    --card: 0.07 0 0;
+    --card-foreground: 1 0 0;
+    --popover: 0.1 0 0;
+    --popover-foreground: 1 0 0;
+
+    /* Accent = #FF0033 → oklch(0.55 0.23 28) */
+    --primary: 0.55 0.23 28;
+    --primary-foreground: 1 0 0;
+
+    --secondary: 0.12 0 0;
+    --secondary-foreground: 1 0 0;
+    --muted: 0.35 0 0;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.55 0.23 28;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.55 0.23 28;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.18 0 0;
+    --input: 0.12 0 0;
+    --ring: 0.55 0.23 28;
+
+    --chart-1: 0.55 0.23 28;
+    --chart-2: 0.75 0 0;
+    --chart-3: 0.45 0 0;
+    --chart-4: 0.25 0 0;
+    --chart-5: 0.55 0.23 28;
+
+    --sidebar: 0.04 0 0;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.55 0.23 28;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 1 0 0;
+    --sidebar-border: 0.14 0 0;
+    --sidebar-ring: 0.55 0.23 28;
+  }
+
+  .dark {
+    --background: 0 0 0;
+    --foreground: 1 0 0;
+    --card: 0.07 0 0;
+    --card-foreground: 1 0 0;
+    --popover: 0.1 0 0;
+    --popover-foreground: 1 0 0;
+
+    --primary: 0.55 0.23 28;
+    --primary-foreground: 1 0 0;
+
+    --secondary: 0.12 0 0;
+    --secondary-foreground: 1 0 0;
+    --muted: 0.35 0 0;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.55 0.23 28;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.55 0.23 28;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.18 0 0;
+    --input: 0.12 0 0;
+    --ring: 0.55 0.23 28;
+
+    --chart-1: 0.55 0.23 28;
+    --chart-2: 0.75 0 0;
+    --chart-3: 0.45 0 0;
+    --chart-4: 0.25 0 0;
+    --chart-5: 0.55 0.23 28;
+
+    --sidebar: 0.04 0 0;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.55 0.23 28;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 1 0 0;
+    --sidebar-border: 0.14 0 0;
+    --sidebar-ring: 0.55 0.23 28;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  /* ─── Transitions ─── */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-colors-fast {
+    transition: color 0.15s ease, background-color 0.15s ease, border-color
+      0.15s ease;
+  }
+
+  /* ─── Entrance Animations ─── */
+  .fade-in-up {
+    animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .fade-in-up-delay-1 {
+    animation-delay: 0.1s;
+  }
+  .fade-in-up-delay-2 {
+    animation-delay: 0.22s;
+  }
+  .fade-in-up-delay-3 {
+    animation-delay: 0.34s;
+  }
+  .fade-in-up-delay-4 {
+    animation-delay: 0.46s;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* ─── Glitch Hover ─── */
+  .glitch-hover {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glitch-hover::before,
+  .glitch-hover::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .glitch-hover:hover::before {
+    opacity: 1;
+    animation: glitch-anim-1 0.25s steps(1) infinite;
+    color: #ff0033;
+  }
+
+  .glitch-hover:hover::after {
+    opacity: 1;
+    animation: glitch-anim-2 0.25s steps(1) infinite;
+    color: #ffffff;
+    mix-blend-mode: overlay;
+  }
+
+  /* ─── Red Line accent ─── */
+  .accent-line {
+    position: relative;
+  }
+
+  .accent-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #ff0033;
+  }
+
+  /* ─── Scanline overlay ─── */
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* ─── Keyframes ─── */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes glitch-anim-1 {
+    0% {
+      clip-path: inset(40% 0 61% 0);
+      transform: translate(-3px, -1px);
+    }
+    20% {
+      clip-path: inset(92% 0 1% 0);
+      transform: translate(3px, 1px);
+    }
+    40% {
+      clip-path: inset(43% 0 1% 0);
+      transform: translate(-3px, 2px);
+    }
+    60% {
+      clip-path: inset(25% 0 58% 0);
+      transform: translate(3px, -2px);
+    }
+    80% {
+      clip-path: inset(54% 0 7% 0);
+      transform: translate(-2px, -1px);
+    }
+    100% {
+      clip-path: inset(58% 0 43% 0);
+      transform: translate(2px, 1px);
+    }
+  }
+
+  @keyframes glitch-anim-2 {
+    0% {
+      clip-path: inset(27% 0 58% 0);
+      transform: translate(3px, 2px);
+    }
+    20% {
+      clip-path: inset(74% 0 10% 0);
+      transform: translate(-3px, -2px);
+    }
+    40% {
+      clip-path: inset(10% 0 43% 0);
+      transform: translate(3px, 1px);
+    }
+    60% {
+      clip-path: inset(69% 0 8% 0);
+      transform: translate(-3px, 2px);
+    }
+    80% {
+      clip-path: inset(1% 0 58% 0);
+      transform: translate(2px, -1px);
+    }
+    100% {
+      clip-path: inset(33% 0 59% 0);
+      transform: translate(-2px, -2px);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pulse-red {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 0, 51, 0);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(255, 0, 51, 0.15);
+    }
+  }
+
+  /* ─── GSAP / WebGL placeholders ─── */
+  /*
+   * GSAP Placeholder — Horizontal Service Cards Scroll
+   * gsap.registerPlugin(ScrollTrigger);
+   * gsap.to("#horizontal-services .track", {
+   *   xPercent: -100 * (panels.length - 1),
+   *   ease: "none",
+   *   scrollTrigger: {
+   *     trigger: "#horizontal-services",
+   *     pin: true,
+   *     scrub: 1,
+   *     snap: 1 / (panels.length - 1),
+   *   },
+   * });
+   *
+   * WebGL Placeholder — Hero Particle Field
+   * const scene = new THREE.Scene();
+   * const particles = new THREE.Points(geometry, shaderMaterial);
+   * scene.add(particles);
+   * renderer.render(scene, camera);
+   *
+   * GSAP Placeholder — Portfolio Sticky Scroll Active State
+   * ScrollTrigger.create({
+   *   trigger: ".project-text",
+   *   onEnter: () => setActiveProject(idx),
+   *   onEnterBack: () => setActiveProject(idx),
+   * });
+   */
+}

@@ -1,0 +1,23 @@
+{
+  "overview": "A high-end single-page agency website with a 'Luminous Brutalism' aesthetic — black background, white text, and bold red accents. Features a hero section, horizontal services cards, sticky split-screen portfolio, philosophy statement, and a red CTA footer with email capture.",
+  "features": [
+    "Hero section with massive headline and red sub-headline",
+    "Horizontal-scrolling services cards (ready for GSAP)",
+    "Split-screen portfolio with sticky image frames and scrollable project descriptions",
+    "Philosophy section with full-width bold statement",
+    "Red footer with email capture and glitch-hover CTA button",
+    "Fade-in-up animations on all headers",
+    "Smooth scrolling throughout"
+  ],
+  "category": "showcase",
+  "tags": [
+    "agency",
+    "portfolio",
+    "brutalism",
+    "single-page",
+    "animation",
+    "dark",
+    "red-accent"
+  ],
+  "last_updated": "2026-04-18T08:30:46.147Z"
+}
